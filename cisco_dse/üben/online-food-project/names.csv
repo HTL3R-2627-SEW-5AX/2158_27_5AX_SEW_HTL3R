@@ -1,0 +1,13 @@
+restaurant_id,restaurant_name,cuisine,district
+R01,Pizzeria Bella,  pizza,1
+R02,Sushi Hana,Sushi ,7
+R03,Burger Werk,burger,10
+R04,Curry Palace,indian,15
+R05,Wok & Roll,asian ,6
+R06,Kebab Haus,Kebab,16
+R07,Taco Loco,mexican,8
+R08,Schnitzel Eck,austrian ,3
+R09,Green Bowl,salad,7
+R10,Pasta Piccola, Italian,4
+R11,Pho Saigon,asian,12
+R12,Döner Express,kebab ,20
