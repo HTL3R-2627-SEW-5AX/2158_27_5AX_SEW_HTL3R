@@ -3,6 +3,7 @@ __date__ = "07/12/2026"
 __version__ = "1.0"
 __license__ = "GNU GPLv3"
 
+import time
 
 maps = [
     [
@@ -72,21 +73,17 @@ def from_strings(map):
     return [list(zeile) for zeile in map]
 
 def suchen(zeile, spalte, maze):
-    stack = [(zeile, spalte)]
-    besucht = set()
-
-    while stack:
-        z, s = stack.pop()
-        if (z, s) in besucht:
-            continue
-        besucht.add((z, s))
-
-        if get_maze_xy(maze, z, s) == "A":
-            return (z, s)          # gefunden
-
-        for nz, ns in [(z-1, s), (z+1, s), (z, s-1), (z, s+1)]:
-            if get_maze_xy(maze, nz, ns) != "#" and (nz, ns) not in besucht:
-                stack.append((nz, ns))
+    if get_maze_xy(maze, zeile, spalte) == 'A':
+        return True
+    elif (get_maze_xy(maze, zeile, spalte) == '#') or (get_maze_xy(maze, zeile, spalte) == '.'):
+        return False
+    set_maze_xy(maze, zeile, spalte, '.')
+    print_labyrinth(maze)
+    time.sleep(0.1)
+    return (suchen(zeile - 1, spalte, maze)      # oben
+            or suchen(zeile, spalte + 1, maze)   # rechts
+            or suchen(zeile + 1, spalte, maze)   # unten
+            or suchen(zeile, spalte - 1, maze))  # links
 
     return None
 
@@ -98,6 +95,9 @@ def get_labyrinth_from_file(file_path):
 
 def get_maze_xy(maze, x, y):
     return maze[x][y]
+
+def set_maze_xy(maze, x, y, s):
+    maze[x][y] = s
 
 def get_start(maze):
     for y, row in enumerate(maze):
@@ -112,6 +112,12 @@ def print_labyrinth(maze):
 def main() -> None:
     labyrinth = from_strings(maps[2])
     print_labyrinth(labyrinth)
+    suchen(1, 5, labyrinth)
+
+
+    labyrinth = from_strings(maps[1])
+    print_labyrinth(labyrinth)
+    suchen(1, 5, labyrinth)
 
 if __name__ == "__main__":
     main()
