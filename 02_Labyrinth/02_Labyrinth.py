@@ -101,7 +101,7 @@ def alle_suchen(zeile, spalte, maze, print = False):
     set_maze_xy(maze, zeile, spalte, ' ')
     return count
 
-def get_labyrinth_from_file(file_path):
+def lade_labyrinth(file_path):
     with open(file_path) as f:
         maze = [list(line.rstrip("\n")) for line in f]
 
