@@ -105,14 +105,13 @@ def get_start(maze):
             if ch == "A":
                 return (y, x)
 
-def print_maze(maze):
+def print_labyrinth(maze):
     for row in maze:
         print("".join("██" if c == "#" else c * 2 for c in row))
 
 def main() -> None:
-    print("Main")
-    print_maze(get_labyrinth_from_file("l1.txt"))
-    print(suchen(1, 2, get_labyrinth_from_file("l1.txt")))
+    labyrinth = from_strings(maps[2])
+    print_labyrinth(labyrinth)
 
 if __name__ == "__main__":
     main()
