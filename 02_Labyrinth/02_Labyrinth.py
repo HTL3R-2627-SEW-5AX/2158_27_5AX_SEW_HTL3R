@@ -87,6 +87,20 @@ def suchen(zeile, spalte, maze):
 
     return None
 
+def alle_suchen(zeile, spalte, maze, print = False):
+    if get_maze_xy(maze, zeile, spalte) == 'A':
+        print_labyrinth(maze)
+        return True
+    elif (get_maze_xy(maze, zeile, spalte) == '#') or (get_maze_xy(maze, zeile, spalte) == '.'):
+        return False
+    set_maze_xy(maze, zeile, spalte, '.')
+    count = (alle_suchen(zeile - 1, spalte, maze)      # oben
+            + alle_suchen(zeile, spalte + 1, maze)   # rechts
+            + alle_suchen(zeile + 1, spalte, maze)   # unten
+            + alle_suchen(zeile, spalte - 1, maze))  # links
+    set_maze_xy(maze, zeile, spalte, ' ')
+    return count
+
 def get_labyrinth_from_file(file_path):
     with open(file_path) as f:
         maze = [list(line.rstrip("\n")) for line in f]
@@ -110,7 +124,7 @@ def print_labyrinth(maze):
         print("".join("██" if c == "#" else c * 2 for c in row))
 
 def main() -> None:
-    labyrinth = from_strings(maps[2])
+    """labyrinth = from_strings(maps[2])
     print_labyrinth(labyrinth)
     suchen(1, 5, labyrinth)
 
@@ -118,6 +132,8 @@ def main() -> None:
     labyrinth = from_strings(maps[1])
     print_labyrinth(labyrinth)
     suchen(1, 5, labyrinth)
-
+"""
+    labyrinth = from_strings(maps[2])
+    print(alle_suchen(1, 5, labyrinth, True))
 if __name__ == "__main__":
     main()
