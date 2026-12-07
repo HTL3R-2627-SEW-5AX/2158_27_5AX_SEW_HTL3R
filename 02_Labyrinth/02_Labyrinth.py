@@ -3,6 +3,7 @@ __date__ = "07/12/2026"
 __version__ = "1.0"
 __license__ = "GNU GPLv3"
 
+import argparse
 import time
 
 maps = [
@@ -87,17 +88,18 @@ def suchen(zeile, spalte, maze):
 
     return None
 
-def alle_suchen(zeile, spalte, maze, print = False):
+def alle_suchen(zeile, spalte, maze, print = False, delay = 0):
     if get_maze_xy(maze, zeile, spalte) == 'A':
-        print_labyrinth(maze)
+        if print: print_labyrinth(maze)
         return True
     elif (get_maze_xy(maze, zeile, spalte) == '#') or (get_maze_xy(maze, zeile, spalte) == '.'):
         return False
     set_maze_xy(maze, zeile, spalte, '.')
-    count = (alle_suchen(zeile - 1, spalte, maze)      # oben
-            + alle_suchen(zeile, spalte + 1, maze)   # rechts
-            + alle_suchen(zeile + 1, spalte, maze)   # unten
-            + alle_suchen(zeile, spalte - 1, maze))  # links
+    time.sleep(delay / 1000)
+    count = (alle_suchen(zeile - 1, spalte, maze, print, delay)    # oben
+             + alle_suchen(zeile, spalte + 1, maze, print, delay)  # rechts
+             + alle_suchen(zeile + 1, spalte, maze, print, delay)  # unten
+             + alle_suchen(zeile, spalte - 1, maze, print, delay)) # links
     set_maze_xy(maze, zeile, spalte, ' ')
     return count
 
@@ -133,7 +135,75 @@ def main() -> None:
     print_labyrinth(labyrinth)
     suchen(1, 5, labyrinth)
 """
-    labyrinth = from_strings(maps[2])
-    print(alle_suchen(1, 5, labyrinth, True))
+    parser = argparse.ArgumentParser(
+        description="Maze solver made by Laurin Wolf"
+    )
+
+    parser.add_argument("filename", help="file containing the labyrinth")
+
+
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        dest="verbose",
+        help="Ausführliche Ausgabe aktivieren",
+    )
+
+    parser.add_argument(
+        "-x",
+        "--xstart",
+        dest="x",
+        help="Start-Spalte",
+        type=int
+    )
+
+    parser.add_argument(
+        "-y",
+        "--ystart",
+        dest="y",
+        help="Start-Zeile",
+        type=int
+    )
+
+    parser.add_argument(
+        "-p",
+        "--print",
+        action="store_true",
+        dest="print",
+        help="jede Lösung ausgeben",
+    )
+
+    parser.add_argument(
+        "-t",
+        "--time",
+        action="store_true",
+        dest="time",
+        help="Laufzeit ausgeben",
+        default=False,
+    )
+
+    parser.add_argument(
+        "-d",
+        "--delay",
+        dest="delay",
+        help="Pause zwischen den Schritten in Millisekunden",
+        type=int,
+        default=0
+    )
+
+    args = parser.parse_args()
+
+    labyrinth = lade_labyrinth(args.filename)
+
+    start = time.perf_counter()
+    anzahl = alle_suchen(args.y, args.x, labyrinth, args.print, args.delay)
+    dauer = time.perf_counter() - start
+
+    print("Anzahl Wege:", anzahl)
+    if args.time:
+        print(f"Total calculation time: {dauer:.4f}s")
+
+
 if __name__ == "__main__":
     main()
